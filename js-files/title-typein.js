@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     fullString = websiteTitle.innerHTML;
     websiteTitle.innerText = "_";
 
-    everyFrame();
+    setUpTerminal();
     rec();
     setUpTags();
 });
@@ -30,9 +30,60 @@ let finalPrint = "";
 
 let inA = false;
 
-function everyFrame() {
-    terminalHTML.focus({ preventScroll: true });
-    setTimeout(everyFrame, 1);
+let terminalTypedText;
+
+function setUpTerminal() {
+    // The dummy mirrors the input: invisible copy of the text before the caret,
+    // followed by an underscore that blinks via CSS.
+    terminalDummyHTML.classList.add("hidden");
+    terminalTypedText = document.createElement("i");
+    terminalTypedText.className = "trans";
+    const cursor = document.createElement("span");
+    cursor.className = "terminal-cursor";
+    cursor.textContent = "_";
+    terminalDummyHTML.replaceChildren(terminalTypedText, cursor);
+
+    terminalHTML.addEventListener("input", updateTerminalCursor);
+    terminalHTML.addEventListener("keyup", updateTerminalCursor);
+    terminalHTML.addEventListener("click", updateTerminalCursor);
+    document.addEventListener("selectionchange", updateTerminalCursor);
+
+    // Typing anywhere on the page goes to the terminal, without holding focus
+    // hostage (Tab, Enter and friends still work on links).
+    document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (document.activeElement === terminalHTML) return;
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        const hasText = terminalHTML.value.length > 0;
+        const isCharacter = e.key.length === 1 && e.key !== " ";
+        // Space still scrolls the page unless a command is being typed.
+        if (isCharacter || (hasText && (e.key === " " || e.key === "Backspace"))) {
+            terminalHTML.focus({ preventScroll: true });
+        }
+    });
+}
+
+function updateTerminalCursor() {
+    terminalTypedText.textContent = terminalHTML.value.substring(0, terminalHTML.selectionStart);
+}
+
+function escapeHTML(text) {
+    return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+}
+
+function setTheme(theme) {
+    document.documentElement.classList.toggle("light-mode", theme === "light");
+    try {
+        localStorage.setItem("theme", theme);
+    } catch (e) {
+        // Storage can be unavailable (private windows); the theme just won't persist.
+    }
 }
 
 function rec() {
@@ -65,20 +116,21 @@ function rec() {
         setTimeout(rec, 30 + Math.floor(Math.random() * 20));
         // console.log("still doin it");
     } else {
-        setTimeout(newRecFunction, 30 + Math.floor(Math.random() * 20));
-        // console.log("other!");
+        // Title finished typing: show the blinking cursor on the terminal line.
+        updateTerminalCursor();
+        terminalDummyHTML.classList.remove("hidden");
     }
-}
-
-function newRecFunction() {
-    terminalBlink();
-    setTimeout(newRecFunction, 1);
 }
 
 document.onkeydown = function (e) {
     e = e || window.event;
     let key = e.key;
     if (key !== "Enter") {
+        return;
+    }
+
+    // Only run commands typed into the terminal, so Enter on a focused link still just follows it.
+    if (document.activeElement !== terminalHTML) {
         return;
     }
 
@@ -92,10 +144,10 @@ document.onkeydown = function (e) {
         addToConsole(message, '<a class="comment-style">', '</a>');
     } else if (formattedMessage === "themedark") {
         addToConsole("Theme set to dark.");
-        document.body.classList.remove("light-mode");
+        setTheme("dark");
     } else if (formattedMessage === "themelight") {
         addToConsole("Theme set to light.");
-        document.body.classList.add("light-mode");
+        setTheme("light");
     } else if (formattedMessage === "theme") {
         addToConsole("Themes: light, dark.");
     } else if (formattedMessage === "help") {
@@ -113,6 +165,7 @@ document.onkeydown = function (e) {
     // addToConsole(message);
 
     terminalHTML.value = "";
+    updateTerminalCursor();
 };
 
 function removeSpacesAround(message) {
@@ -131,28 +184,9 @@ function addToConsole(line, front, back) {
     lineCount += 1;
     spacerWebsiteTitle.innerHTML += "<br>" + lineCount;
     spacerWebsiteTitleExtra.innerText = lineCount + 1;
-    websiteTitle.innerHTML += " " + front + line.replaceAll(" ", "&nbsp;") + back;
+    // `line` can be user input, so escape it; `front`/`back` are our own markup.
+    websiteTitle.innerHTML += " " + front + escapeHTML(line).replaceAll(" ", "&nbsp;") + back;
     console.log(line);
-}
-
-function terminalBlink() {
-
-    const currentDate = new Date();
-    const timestamp = currentDate.getTime();
-
-    let maybeUnderscore = "_";
-
-    const blinker = 1000;
-
-    if (timestamp % blinker < blinker/2) {
-        maybeUnderscore = "";
-    }
-
-    let innerText = terminalHTML.value;
-
-    innerText = innerText.substring(0, terminalHTML.selectionStart);
-
-    terminalDummyHTML.innerHTML = '<i class="trans">' + innerText + "</i>" + maybeUnderscore;
 }
 
 function sub(n) {

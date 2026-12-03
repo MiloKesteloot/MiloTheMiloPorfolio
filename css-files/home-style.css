@@ -1,16 +1,34 @@
+/* One family with real weights/styles, so the browser never has to fake bold or italic. */
 @font-face {
-    font-family: ubuntuMonoRegular;
+    font-family: "Ubuntu Mono";
     src: url(../assets/fonts/Ubuntu_Mono/UbuntuMono-Regular.ttf);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: ubuntuMonoItalic;
+    font-family: "Ubuntu Mono";
     src: url(../assets/fonts/Ubuntu_Mono/UbuntuMono-Italic.ttf);
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: ubuntuMonoBold;
+    font-family: "Ubuntu Mono";
     src: url(../assets/fonts/Ubuntu_Mono/UbuntuMono-Bold.ttf);
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Ubuntu Mono";
+    src: url(../assets/fonts/Ubuntu_Mono/UbuntuMono-BoldItalic.ttf);
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
 }
 
 :root {
@@ -27,55 +45,47 @@
             + 50px
     );
 
-    --mobile-project-width: calc(100% / 2 - (var(--projects-side-spacing) - var(--outer-card-padding)) * 2);
-
     --blur-value: 2px;
 
-    --light-background-color: #fff;
-    --light-background-image: none;
-    --light-title-color: #000;
-    --light-subtitle-color: #777;
-    --light-tag-gray-background-color: #d8d8d8;
-    --light-tag-gray-text-color: #222;
-    --light-header-color: #3e3e3e;
-    --light-terminal-color: #3e3e3e;
-    --light-header-h1-comment-color: rgba(0, 0, 0, 0.3);
-    --light-divider-background-color: rgba(0, 0, 0, 0.07);
-    --light-spacer-website-title-color: rgba(0, 0, 0, 0.1);
+    /* Size of the big terminal-style header text. Everything in the header scales from this. */
+    --title-size: 60px;
 
-    --dark-background-color: #fff;
-    --dark-background-image: url("../assets/noisebg.png");
-    --dark-title-color: #eee;
-    --dark-subtitle-color: #bbb;
-    --dark-tag-gray-background-color: #d8d8d8;
-    --dark-tag-gray-text-color: #222;
-    --dark-header-color: #fff;
-    --dark-termainal-color: white;
-    --dark-header-h1-comment-color: rgba(255, 255, 255, 0.18);
-    --dark-divider-background-color: rgba(255, 255, 255, 0.07);
-    --dark-spacer-website-title-color: rgba(255, 255, 255, 0.07);
-
-
-    --background-color: var(--dark-background-color);
-    --background-image: var(--dark-background-image);
-    --title-color: var(--dark-title-color);
-    --subtitle-color: var(--dark-subtitle-color);
-    --tag-gray-background-color: var(--dark-tag-gray-background-color);
-    --tag-gray-text-color: var(--dark-tag-gray-text-color);
+    /* Dark theme (default) */
+    color-scheme: dark;
+    --background-color: #1c1c1c; /* matches the average colour of noisebg.png */
+    --background-image: url("../assets/noisebg.png");
+    --title-color: #eee;
+    --subtitle-color: #bbb;
+    --tag-gray-background-color: #d8d8d8;
+    --tag-gray-text-color: #222;
+    --header-color: #fff;
+    --terminal-color: #fff;
+    --comment-color: rgba(255, 255, 255, 0.18);
+    --comment-link-color: rgba(255, 255, 255, 0.6);
+    --comment-link-hover-color: #fff;
+    --divider-background-color: rgba(255, 255, 255, 0.07);
+    --spacer-website-title-color: rgba(255, 255, 255, 0.07);
+    --card-hover-color: rgba(255, 255, 255, 0.06);
+    --scrollbar-thumb-color: #888;
 }
 
-
-body.light-mode {
-    /*:root {*/
-        --background-color: var(--light-background-color);
-        --background-image: var(--light-background-image);
-        --title-color: var(--light-title-color);
-        --subtitle-color: var(--light-subtitle-color);
-        --tag-gray-background-color: var(--light-tag-gray-background-color);
-        --tag-gray-text-color: var(--light-tag-gray-text-color);
-    /*}*/
-    /*background-image: none;*/
-    /*background-color: red;*/
+:root.light-mode {
+    color-scheme: light;
+    --background-color: #fff;
+    --background-image: none;
+    --title-color: #000;
+    --subtitle-color: #666;
+    --tag-gray-background-color: #d8d8d8;
+    --tag-gray-text-color: #222;
+    --header-color: #3e3e3e;
+    --terminal-color: #3e3e3e;
+    --comment-color: rgba(0, 0, 0, 0.3);
+    --comment-link-color: rgba(0, 0, 0, 0.62);
+    --comment-link-hover-color: #000;
+    --divider-background-color: rgba(0, 0, 0, 0.07);
+    --spacer-website-title-color: rgba(0, 0, 0, 0.1);
+    --card-hover-color: rgba(0, 0, 0, 0.06);
+    --scrollbar-thumb-color: #aaa;
 }
 
 * {
@@ -100,24 +110,23 @@ a, a:hover, a:focus, a:active {
 }
 
 ::-webkit-scrollbar {
-    width: 12px; /* Adjust the width as needed */
+    width: 12px;
 }
 
-/* Style the scrollbar thumb (the draggable part) */
+/* The draggable part */
 ::-webkit-scrollbar-thumb {
-    background-color: #888; /* Change the color to your preference */
-    border-radius: 6px; /* Rounded corners for the thumb */
+    background-color: var(--scrollbar-thumb-color);
+    border-radius: 6px;
 }
 
- /*Hide the scrollbar track (the area behind the thumb)*/
+/* The area behind the thumb: blend in with the page background, in either theme */
 ::-webkit-scrollbar-track {
-    background-image: url("../assets/noisebg.png");
+    background-color: var(--background-color);
+    background-image: var(--background-image);
 }
 
 #center-column {
-    --column-count: var(--project-collumns);
     display: grid;
-/*min(var(--column-count), auto-fill)*/
     grid-template-columns: repeat(auto-fill, calc(var(--project-width) + var(--outer-card-padding) * 2));
     gap: var(--projects-bottom-spacing) var(--projects-side-spacing);
     margin-bottom: 1.5in;
@@ -127,36 +136,13 @@ a, a:hover, a:focus, a:active {
     justify-content: center;
 }
 
-@media (min-width: 1400px) {
-    body {
-        /*background-color: red;*/
-        /*background-image: none;*/
-    }
-
-    #center-column {
-
-    }
-}
-
-/**/
-
-/*, (pointer:fine)*/
-
-
-
-/*@media (max-width: ) {*/
-/*    #center-column {*/
-/*        --column-count: 2;*/
-/*    }*/
-/*}*/
-
-body.light-mode header {
-    color: var(--light-header-color);
-}
+/* ---------- Header / terminal ---------- */
 
 header {
-    color: var(--dark-header-color);
-    font-family: ubuntuMonoBold, monospace;
+    color: var(--header-color);
+    font-family: "Ubuntu Mono", monospace;
+    font-weight: 700;
+    font-size: var(--title-size);
     margin-top: 40px;
     grid-column-start: 1;
     grid-column-end: -1;
@@ -165,44 +151,84 @@ header {
     margin-bottom: -25px;
 }
 
-#terminal:focus {
-    outline: none;
+header h1 {
+    font-size: 1em;
+    font-weight: 700;
+    margin-bottom: 0.133em;
 }
 
-body.light-mode #terminal {
-    color: var(--light-terminal-color);
+/* The title is 1px wide so every word wraps onto its own "line of code". */
+header h1#website-title {
+    position: absolute;
+    width: 1px;
 }
 
+header h1 a.comment-style {
+    font-size: 0.967em;
+    font-style: italic;
+    color: var(--comment-color);
+}
 
-#terminal {
-    color: var(--dark-termainal-color);
-    background-color: rgba(0, 89, 255, 0.59);
-    margin-left: 17px;
-    margin-top: -8px;
-    caret-color: transparent;
-    width: 100%;
+header h1 a.comment-style-link {
+    color: var(--comment-link-color);
+    text-decoration: underline;
+    text-decoration-thickness: 0.083em;
+    transition: color 0.15s ease;
+}
+
+header h1 a.comment-style-link:hover,
+header h1 a.comment-style-link:focus-visible {
+    color: var(--comment-link-hover-color);
+}
+
+/* Line numbers */
+#spacer-website-title, #spacer-website-title-extra {
+    color: var(--spacer-website-title-color);
+    margin-left: -10.5ch;
+    width: 10ch;
+    text-align: right;
+    user-select: none;
+}
+
+.terminal-frame {
+    display: flex;
+    margin-top: -0.133em;
 }
 
 #terminal, #terminal-dummy {
-    font-family: ubuntuMonoBold, monospace;
-    font-size: 60px;
+    font-family: "Ubuntu Mono", monospace;
+    font-weight: 700;
+    font-size: 1em;
     background-color: transparent;
     display: inline-block;
     border: none;
     padding: 0;
+    color: var(--terminal-color);
 }
 
-body.light-mode #terminal-dummy {
-    color: var(--light-terminal-color);
+#terminal {
+    margin-left: 0.283em;
+    margin-top: -0.133em;
+    caret-color: transparent;
+    width: 100%;
 }
 
+#terminal:focus {
+    outline: none;
+}
+
+/* Sits behind the input and draws the blinking underscore where the caret is. */
 #terminal-dummy {
     margin-top: 2px;
     margin-left: 1px;
     position: absolute;
-    height: 67px;
-    color: var(--dark-termainal-color);
+    height: 1.117em;
+    white-space: pre;
     z-index: -2;
+}
+
+#terminal-dummy.hidden {
+    visibility: hidden;
 }
 
 .trans {
@@ -210,83 +236,20 @@ body.light-mode #terminal-dummy {
     font-style: unset;
 }
 
-.terminal-frame {
-    display: flex;
-    margin-top: -8px;
+.terminal-cursor {
+    animation: terminal-blink 1s steps(1, end) infinite;
 }
 
-header h1#website-title {
-    width: 1px;
-}
-
-header h1 {
-    font-size: 60px;
-    margin-bottom: 8px;
-}
-
-body.light-mode header h1 a.comment-style {
-    color: var(--light-header-h1-comment-color);
-}
-
-header h1 a.comment-style {
-    font-size: 58px;
-    font-family: ubuntuMonoItalic, monospace;
-    color: var(--dark-header-h1-comment-color);
-    /*color: #2f7abd;*/
-    /*color: rgba(7, 255, 0, 0.63);*/
-}
-
-header h1 a.comment-style-link {
-    text-decoration: underline;
-    text-decoration-thickness: 5px;
-}
-
-
-
-body.light-mode #spacer-website-title, body.light-mode #spacer-website-title-extra {
-    color: var(--light-spacer-website-title-color);
-}
-
-#spacer-website-title, #spacer-website-title-extra {
-    /*color: transparent;*/
-    color: var(--dark-spacer-website-title-color);
-    margin-left: -10.5ch;
-    width: 10ch;
-    text-align: right;
-    user-select: none;
-}
-
-/*#spacer-website-title {*/
-/*    margin-left: -7ch;*/
-/*    width: 10ch;*/
-/*    text-align: right;*/
-/*}*/
-
-#website-title {
-    position: absolute;
-    /*min-width: var(--width-for-adapt);*/
-    /*width: var(--width-for-adapt);*/
-    /*max-width: var(--width-for-adapt);*/
-}
-
-header .external-links {
-    display: flex;
-    gap: 8px;
-    margin-top: 20px;
-    margin-bottom: 30px;
-    height: 30px;    /*margin: 20px 0;*/
-}
-
-.external-links .icon {
-    font-size: 30px;
-}
-
-body.light-mode .divider {
-    background-color: var(--light-divider-background-color);
+@keyframes terminal-blink {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 .divider {
-
     --stick-out: 20px;
 
     width: calc(100% + 2 * var(--stick-out));
@@ -295,51 +258,33 @@ body.light-mode .divider {
     margin-left: calc(-1 * var(--stick-out));
 
     height: 1px;
-    background-color: var(--dark-divider-background-color);
-    /*margin-top: 20px;*/
-    /*margin-bottom: 20px;*/
+    background-color: var(--divider-background-color);
 }
 
-#projects {
-    display: flex;
-    flex-flow: row wrap;
-    width: 100%;
+.mobile-warning {
+    background-color: #d77676;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: white;
+    margin-top: 20px;
+    display: none;
+    font-size: 16px;
+    line-height: 1.4;
 }
+
+/* ---------- Project cards ---------- */
 
 .project {
+    display: block;
     width: 100%;
     border-radius: calc(var(--border-radius) + var(--outer-card-padding) / 2);
     padding: var(--outer-card-padding);
+    transition: background-color 0.2s ease;
 }
 
-.project:not(:hover) {
-    animation:  card-fade-out 0.2s forwards;
-}
-
-.project:hover {
-    /*transform: translateY(-5px);*/
-    /*transition: transform 0.1s ease;*/
-    /*box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);*/
-    animation:  card-fade-in 0.2s forwards;
-    /*animation-fill-mode: forwards;*/
-}
-
-@keyframes card-fade-out {
-    0% {
-        background-color: rgba(51, 51, 51, 0.23);
-    }
-    100% {
-        background-color: transparent;
-    }
-}
-
-@keyframes card-fade-in {
-    0% {
-        background-color: transparent;
-    }
-    100% {
-        background-color: rgba(51, 51, 51, 0.23);
-    }
+.project:focus-visible {
+    outline: 2px solid var(--title-color);
+    outline-offset: 2px;
 }
 
 .project_image_container {
@@ -348,12 +293,6 @@ body.light-mode .divider {
     position: relative;
 
     display: flex;
-
-    /*align-items: center;*/
-    /*justify-content: center;*/
-
-    /*overflow: hidden;*/
-
 }
 
 .project_image {
@@ -367,27 +306,10 @@ body.light-mode .divider {
     display: flex;
     justify-content: center;
     align-items: center;
-
-    /*mask:*/
-    /*        linear-gradient(135deg, #000c 40%, #000, #000c 60%)*/
-    /*        100% 100%/ !* initial position, bottom-right *!*/
-    /*        240% 240%; !* width and height *!*/
 }
 
-.project_image_tilt:hover .blur {
-    animation: project-image-blur-in 0.5s forwards;
-}
-
-.project_image_tilt:not(:hover) .blur {
-    animation: project-image-blur-out 0.5s forwards;
-}
-
-.project_image_container:hover .export-icon {
-    animation: export-icon-fade-in 0.2s forwards;
-}
-
-.project_image_container:not(:hover) .export-icon {
-    animation: export-icon-fade-out 0.2s forwards;
+.project_image.blur {
+    transition: filter 0.5s ease;
 }
 
 .project_image_tilt {
@@ -399,94 +321,51 @@ body.light-mode .divider {
     overflow: hidden;
 
     will-change: transform;
-    transform-style: preserve-3d;
-    transition: mask .5s ease-in-out,transform 0.1s ease;
+    transition: transform 0.1s ease;
 }
 
+/* "Opens in a new tab" icon, centred over external project covers */
 .export-icon {
-    color: white;
-    font-size: calc(var(--project-width) / 1.6);
-    margin-top: calc(var(--project-width) / 5.8);
-    margin-left: calc(var(--project-width) / 5.6);
     position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 56%;
+    height: 56%;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.2s ease;
     z-index: 4;
     pointer-events: none;
 }
 
-
-.project_image_tilt:hover {
-    mask-position: 0 0; /* Move to the top-left on hover */
-}
-
-.project_image_tilt::before {
-    content: "";
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-}
-
-@keyframes project-image-blur-in {
-    0% {
-        filter: blur(0);
-        -webkit-filter: blur(0);
+/* Hover effects only where there is a real pointer; on touch they would stick after a tap. */
+@media (hover: hover) {
+    .project:hover {
+        background-color: var(--card-hover-color);
     }
-    100% {
+
+    .project:hover .project_image.blur {
         filter: blur(var(--blur-value));
-        -webkit-filter: blur(var(--blur-value));
+    }
+
+    .project:hover .export-icon {
+        opacity: 0.75;
     }
 }
 
-@keyframes project-image-blur-out {
-    0% {
-        filter: blur(var(--blur-value));
-        -webkit-filter: blur(var(--blur-value));
-    }
-    100% {
-        filter: blur(0);
-        -webkit-filter: blur(0);
-    }
+.project:focus-visible .project_image.blur {
+    filter: blur(var(--blur-value));
 }
 
-@keyframes export-icon-fade-in {
-    0% {
-        color: transparent;
-    }
-    100% {
-        color: rgba(255, 255, 255, 0.7);
-    }
+.project:focus-visible .export-icon {
+    opacity: 0.75;
 }
 
-@keyframes export-icon-fade-out {
-    0% {
-        color: rgba(255, 255, 255, 0.7);
-    }
-    100% {
-        color: transparent;
-    }
-}
-
-/*.cover-image {*/
-/*    width: 100%;*/
-/*    height: 100%;*/
-
-/*    */
-
-/*    transition: transform 0.1s ease;*/
-/*    transform-style: preserve-3d;*/
-/*    will-change: transform;*/
-/*}*/
-
-.project_text > a > h1 {
+.project_text > h2 {
     margin-top: 8px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     color: var(--title-color);
-
-    /*z-index: 50;*/
 }
 
 .project_text > p {
@@ -526,11 +405,9 @@ body.light-mode .divider {
     width: 15px;
 
     image-rendering: pixelated;
-    /*image-rendering: crisp-edges;*/
     image-rendering: -moz-crisp-edges;          /* Firefox */
     image-rendering: -o-crisp-edges;            /* Opera */
     -ms-interpolation-mode: nearest-neighbor;   /* IE (non-standard property) */
-    /*image-rendering: -webkit-optimize-contrast; !* Webkit (non-standard naming)*!*/
 }
 
 .tag > h5 {
@@ -539,13 +416,6 @@ body.light-mode .divider {
     font-size: 11px;
 }
 
-/*.red {*/
-/*    background-color: #ff3535;*/
-/*}*/
-/*.red > h5 {*/
-/*    color: #fff;*/
-/*}*/
-
 .gray {
     background-color: var(--tag-gray-background-color);
 }
@@ -553,91 +423,58 @@ body.light-mode .divider {
     color: var(--tag-gray-text-color);
 }
 
-/*.gray > h5::first-letter {*/
-/*     text-transform: capitalize;*/
-/* }*/
-
-.mobile-warning {
-    background-color: #d77676;
-    /*border: red 1px solid;*/
-    border-radius: 10px;
-    padding: 15px;
-    color: white;
-    margin-top: 20px;
-    display: none;
-    font-size: 28px;
-    line-height: 1.4;
-}
+/* ---------- Touch devices ---------- */
 
 @media (pointer:none), (pointer:coarse) {
-
     .mobile-warning {
         display: block;
     }
+}
 
-    .project:not(:hover) {
-        animation: none;
-    }
+/* ---------- Narrow windows and phones ---------- */
 
-    .project:hover {
-        /*transform: translateY(-5px);*/
-        /*transition: transform 0.1s ease;*/
-        /*box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);*/
-        animation: none; /*card-fade-in 0.2s forwards;*/
-        /*animation-fill-mode: forwards;*/
-    }
-
-    .project {
-        /*background-color: rgba(51, 51, 51, 0.23);*/
-    }
-
-    /*.mobile {*/
-    /*    display: none;*/
-    /*}*/
-
-    .project_text > a > h1 {
-        font-size: 30px;
-    }
-
-    .project_text > p {
-        font-size: 23px;
-    }
-
-    .tags {
-        margin-top: 9px;
-    }
-
-    .tag > h5 {
-        font-size: 23px;
-    }
-
-    .tag {
-        margin-right: 12px;
-    }
-
-    .text-tag {
-        border-radius: 8px;
-        padding: 2px 5px;
-    }
-
-    .image-tag > img {
-        height: 30px;
-        width: 30px;
+@media (max-width: 640px) {
+    :root {
+        /* Shrink the header so its longest line ("// LinkedIn Email") always fits. */
+        --title-size: min(60px, calc((100vw - 32px) / 9.5));
+        /* Room for the line numbers, which hang to the left of the title (about 1.4 characters). */
+        --line-number-gutter: calc(var(--title-size) * 0.7);
     }
 
     #center-column {
-        --column-count: 2;
-        grid-template-columns: repeat(var(--column-count), var(--mobile-project-width));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 4px;
+        width: 100%;
+        padding-inline: 6px;
+        margin-bottom: 0.75in;
     }
 
-    /*!*.project {*!*/
-    /*!*    grid-column-start: 1;*!*/
-    /*!*    grid-column-end: -1;*!*/
-    /*!*}*!*/
-
-    .project_image_container {
-        border-radius: calc(var(--border-radius) * 3);
+    header {
+        margin-top: 24px;
+        margin-bottom: 0;
+        padding-left: calc(var(--outer-card-padding) + var(--line-number-gutter));
     }
 
+    /* Pull these back out so they line up with the cards rather than the indented title. */
+    .divider, .mobile-warning {
+        margin-left: calc(-1 * var(--line-number-gutter));
+        width: calc(100% + var(--line-number-gutter));
+    }
 
+    .divider {
+        margin-top: 18px;
+    }
+
+    .mobile-warning {
+        font-size: 14px;
+        margin-top: 16px;
+    }
+
+    .project_text > h2 {
+        font-size: 15px;
+    }
+
+    .project_text > p {
+        font-size: 13px;
+    }
 }

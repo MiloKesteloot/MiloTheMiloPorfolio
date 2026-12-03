@@ -2,21 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Milo Kesteloot's portfolio: games, a custom game engine, web apps and 3D models.">
     <title>Milo Kesteloot's Portfolio</title>
-    <link rel="stylesheet" type="text/css" href="css-files/home-style.css?v=3">
-    <script src="https://kit.fontawesome.com/829bd5b350.js" crossorigin="anonymous"></script>
+    <!-- Apply the saved (or system) theme before first paint so the page doesn't flash. -->
+    <script>
+        try {
+            var savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light" || (!savedTheme && matchMedia("(prefers-color-scheme: light)").matches)) {
+                document.documentElement.classList.add("light-mode");
+            }
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" type="text/css" href="css-files/home-style.css?v=4">
 <!--    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">-->
     <link rel="icon" type="image/png" href="/assets/icon.png">
 </head>
 <body class="">
+    <!-- Shared "opens in a new tab" icon, referenced by each external project card. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="export-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4h6v6"/>
+            <path d="M20 4l-9.5 9.5"/>
+            <path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5"/>
+        </symbol>
+    </svg>
     <div id="center-column">
         <header>
-            <h1 id="website-title">Milo Kesteloot's Portfolio <a class="comment-style">//</a>&nbsp;<a class="comment-style comment-style-link" href="https://github.com/MiloKesteloot" target="_blank">GitHub</a>&nbsp;<a class="comment-style comment-style-link" href="https://milothemilo.itch.io/" target="_blank">Itch</a> <a class="comment-style">//</a>&nbsp;<a class="comment-style comment-style-link" href="https://www.linkedin.com/in/milo-kesteloot-640a4b246/" target="_blank">LinkedIn</a>&nbsp;<a class="comment-style comment-style-link" href="mailto:milo@teamten.com">Email</a><a class="comment-style"> //&nbsp;Type&nbsp;help</a></h1>
+            <h1 id="website-title">Milo Kesteloot's Portfolio <a class="comment-style">//</a>&nbsp;<a class="comment-style comment-style-link" href="https://github.com/MiloKesteloot" target="_blank" rel="noopener">GitHub</a>&nbsp;<a class="comment-style comment-style-link" href="https://milothemilo.itch.io/" target="_blank" rel="noopener">Itch</a> <a class="comment-style">//</a>&nbsp;<a class="comment-style comment-style-link" href="https://www.linkedin.com/in/milo-kesteloot-640a4b246/" target="_blank" rel="noopener">LinkedIn</a>&nbsp;<a class="comment-style comment-style-link" href="mailto:milo@teamten.com">Email</a><a class="comment-style"> //&nbsp;Type&nbsp;help</a></h1>
             <h1 id="spacer-website-title">1<br>2<br>3<br>4<br>5<br>6</h1>
             <div class="terminal-frame">
                 <h1 id="spacer-website-title-extra">7</h1>
                 <div id="terminal-dummy"></div>
-                <input autocomplete="off" id="terminal" type="text" name="fname">
+                <input autocomplete="off" autocapitalize="off" spellcheck="false" id="terminal" type="text" name="fname" aria-label="Terminal">
             </div>
 <!--            <h1 id="website-title">Milo Kesteloot's Portfolio</h1>-->
 <!--            <h1 id="spacer-website-title">1<br>2<br>3</h1>-->
@@ -48,196 +66,152 @@
 <!--            </div>-->
 <!--        </div>-->
 
-        <div class="project">
-            <a href="https://www.hardtoconvey.com" target="_blank">
-                <div class="project_image_container">
-                    <i class="export-icon fa-solid fa-share-from-square"></i>
-                    <div class="project_image_tilt">
-                        <div class="project_image blur" style="background-image: url('project-assets/hard-to-convey/cover-image.webp'); background-position: center;"></div>
-                    </div>
+        <a class="project" href="https://www.hardtoconvey.com" target="_blank" rel="noopener">
+            <div class="project_image_container">
+                <svg class="export-icon" aria-hidden="true"><use href="#export-icon"/></svg>
+                <div class="project_image_tilt">
+                    <div class="project_image blur" style="background-image: url('project-assets/hard-to-convey/cover-image-small.webp'); background-position: center;"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="https://www.hardtoconvey.com" target="_blank">
-                    <h1>Hard to Convey</h1>
-                </a>
+                <h2>Hard to Convey</h2>
                 <p>A fun, thinky puzzle game themed around conveyor belt sushi!</p>
                 <div class="tags">Game, Run In Browser</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project">
-            <a href="https://milokesteloot.github.io/MDogEngineDocs/" target="_blank">
-                <div class="project_image_container">
-                    <i class="export-icon fa-solid fa-share-from-square"></i>
-                    <div class="project_image_tilt">
-                        <div class="project_image blur" style="background-image: url('project-assets/mdog-engine/cover-image.png');"></div>
-                    </div>
+        <a class="project" href="https://milokesteloot.github.io/MDogEngineDocs/" target="_blank" rel="noopener">
+            <div class="project_image_container">
+                <svg class="export-icon" aria-hidden="true"><use href="#export-icon"/></svg>
+                <div class="project_image_tilt">
+                    <div class="project_image blur" style="background-image: url('project-assets/mdog-engine/cover-image.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="https://milokesteloot.github.io/MDogEngineDocs/" target="_blank">
-                    <h1>MDogEngine Game Engine</h1>
-                </a>
+                <h2>MDogEngine Game Engine</h2>
                 <p>A web-based, retro game engine.</p>
                 <div class="tags">Project, Coding</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="/receipts">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/receipts/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="/receipts">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/receipts/cover-image.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="/receipts">
-                    <h1>OurReceipts</h1>
-                </a>
+                <h2>OurReceipts</h2>
                 <p>A solo-built web app for splitting groceries with roommates.</p>
                 <div class="tags">Web App, React</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="/knight-knight">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/knight-knight/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="/knight-knight">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/knight-knight/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="/knight-knight">
-                    <h1>Knight Knight</h1>
-                </a>
+                <h2>Knight Knight</h2>
                 <p>A multiplayer online sword fight!<br>En garde!</p>
                 <div class="tags">Game, Run In Browser, MDogEngine</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="https://editor.p5js.org/Cardy64/full/7MaW85NMy" target="_blank">
-                <div class="project_image_container">
-                    <i class="export-icon fa-solid fa-share-from-square"></i>
-                    <div class="project_image_tilt">
-                        <div class="project_image blur" style="background-image: url('project-assets/zachtronics-solitaire/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="https://editor.p5js.org/Cardy64/full/7MaW85NMy" target="_blank" rel="noopener">
+            <div class="project_image_container">
+                <svg class="export-icon" aria-hidden="true"><use href="#export-icon"/></svg>
+                <div class="project_image_tilt">
+                    <div class="project_image blur" style="background-image: url('project-assets/zachtronics-solitaire/cover-image.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="https://editor.p5js.org/Cardy64/full/7MaW85NMy" target="_blank">
-                    <h1>Zachtronics Solitaire Remake</h1>
-                </a>
+                <h2>Zachtronics Solitaire Remake</h2>
                 <p>A remake of the solitaire from the Zachtronics game Shenzhen I/O</p>
                 <div class="tags">P5, Game, Run In Browser</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="/snack-man">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/snack-man/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="/snack-man">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/snack-man/cover-image.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="/snack-man">
-                    <h1>Snack Man</h1>
-                </a>
+                <h2>Snack Man</h2>
                 <p>A fun arcade mix of Snake and Pac-Man!</p>
                 <div class="tags">Game, Run In Browser, MDogEngine</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/skipmove.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/skipmove/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="projects/skipmove.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/skipmove/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/skipmove.html">
-                    <h1>Skipmove</h1>
-                </a>
+                <h2>Skipmove</h2>
                 <p>A challenging turn-based puzzle game.</p>
                 <div class="tags">Pico8, Game, Run In Browser</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="https://editor.p5js.org/Cardy64/full/GXcABlUrT" target="_blank">
-                <div class="project_image_container">
-                    <i class="export-icon fa-solid fa-share-from-square"></i>
-                    <div class="project_image_tilt">
-                        <div class="project_image blur" style="background-image: url('project-assets/4d-minesweeper/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="https://editor.p5js.org/Cardy64/full/GXcABlUrT" target="_blank" rel="noopener">
+            <div class="project_image_container">
+                <svg class="export-icon" aria-hidden="true"><use href="#export-icon"/></svg>
+                <div class="project_image_tilt">
+                    <div class="project_image blur" style="background-image: url('project-assets/4d-minesweeper/cover-image.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="https://editor.p5js.org/Cardy64/full/GXcABlUrT" target="_blank">
-                    <h1>4D Minesweeper</h1>
-                </a>
+                <h2>4D Minesweeper</h2>
                 <p>Haha, yeah. Take a breath. You got this.</p>
                 <div class="tags">P5, Game, Run In Browser, Psychological Horror</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/tappy.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/tappy/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="projects/tappy.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/tappy/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/tappy.html">
-                    <h1>Tappy</h1>
-                </a>
+                <h2>Tappy</h2>
                 <p>A 2D platformer rage game!</p>
                 <div class="tags">Pico8, Game, Run In Browser</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/cattale.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/cattale/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="projects/cattale.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/cattale/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/cattale.html">
-                    <h1>Cattale</h1>
-                </a>
+                <h2>Cattale</h2>
                 <p>An Undertale fan battle created in the MDogEngine game engine.</p>
                 <div class="tags">Game, Run In Browser, MDogEngine</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/modern-forest.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/modern-forest/cover-image.gif');"></div>
-                    </div>
+        <a class="project mobile" href="projects/modern-forest.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/modern-forest/cover-image.gif');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/modern-forest.html">
-                    <h1>Modern Forest</h1>
-                </a>
+                <h2>Modern Forest</h2>
                 <p>A platformer tech-demo created in the MDogEngine game engine.</p>
                 <div class="tags">Game, Run In Browser, MDogEngine</div>
             </div>
-        </div>
+        </a>
 
 
 <!--        <div class="project">-->
@@ -286,39 +260,31 @@
 <!--            </div>-->
 <!--        </div>-->
 
-        <div class="project">
-            <a href="/3d-models">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/3d-models/cover-image-2.png');"></div>
-                    </div>
+        <a class="project" href="/3d-models">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/3d-models/cover-image-2.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="/3d-models">
-                    <h1>Custom 3D Models Showcase</h1>
-                </a>
+                <h2>Custom 3D Models Showcase</h2>
                 <p>A compilation of my best 3D models created using Blender and Fusion 360.</p>
                 <div class="tags">3D Modeling, Blender</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/a-coin.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/a-coin/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="projects/a-coin.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/a-coin/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/a-coin.html">
-                    <h1>A Coin Is Really Just A Two Sided Die</h1>
-                </a>
+                <h2>A Coin Is Really Just A Two Sided Die</h2>
                 <p>My 2022 GMTK Game Jam submission. Mostly a 3D graphics tech-demo.</p>
                 <div class="tags">Pico8, Game, Run In Browser</div>
             </div>
-        </div>
+        </a>
 
 
 <!--        <div class="project">-->
@@ -422,91 +388,70 @@
 <!--            </div>-->
 <!--        </div>-->
 
-        <div class="project">
-            <a href="projects/gladiator-minecraft-plugin.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/gladiator-minecraft-plugin/cover-image.png');"></div>
-                   </div>
-                </div>
-            </a>
+        <a class="project" href="projects/gladiator-minecraft-plugin.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/gladiator-minecraft-plugin/cover-image.webp');"></div>
+               </div>
+            </div>
             <div class="project_text">
-                <a href="projects/gladiator-minecraft-plugin.html">
-                    <h1>Gladiator Minecraft Plugin</h1>
-                </a>
+                <h2>Gladiator Minecraft Plugin</h2>
                 <p>A community project I worked on for a school event.</p>
                 <div class="tags">Video, Minecraft, Minecraft Plugin</div>
             </div>
-        </div>
-        <div class="project">
-            <a href="/ksp">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/kerbal-controller/cover-image.png');"></div>
-                    </div>
+        </a>
+        <a class="project" href="/ksp">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/kerbal-controller/cover-image.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="/ksp">
-                    <h1>Space Flight Controller</h1>
-                </a>
+                <h2>Space Flight Controller</h2>
                 <p>A physical space flight controller for the game Kerbal Space Program.</p>
                 <div class="tags">Coding</div>
             </div>
-        </div>
-        <div class="project">
-            <a href="projects/web-development.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/web-development/dryvesquare.png');"></div>
-                    </div>
+        </a>
+        <a class="project" href="projects/web-development.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/web-development/dryvesquare.webp');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/web-development.html">
-                    <h1>Web Development Showcase</h1>
-                </a>
+                <h2>Web Development Showcase</h2>
                 <p>My favorite and most noteworthy website designs.</p>
                 <div class="tags">Art, Design</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/supermarket.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/supermarket/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="projects/supermarket.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/supermarket/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/supermarket.html">
-                    <h1>(Mockup) Hard to Convey</h1>
-                </a>
+                <h2>(Mockup) Hard to Convey</h2>
                 <p>An optimization puzzle game.</p>
                 <div class="tags">Pico8, Game, Run In Browser</div>
             </div>
-        </div>
+        </a>
 
-        <div class="project mobile">
-            <a href="projects/wave-function-collapse.html">
-                <div class="project_image_container">
-                    <div class="project_image_tilt">
-                        <div class="project_image" style="background-image: url('project-assets/wave-function-collapse/cover-image.png');"></div>
-                    </div>
+        <a class="project mobile" href="projects/wave-function-collapse.html">
+            <div class="project_image_container">
+                <div class="project_image_tilt">
+                    <div class="project_image" style="background-image: url('project-assets/wave-function-collapse/cover-image.png');"></div>
                 </div>
-            </a>
+            </div>
             <div class="project_text">
-                <a href="projects/wave-function-collapse.html">
-                    <h1>2D Terrain Generation</h1>
-                </a>
+                <h2>2D Terrain Generation</h2>
                 <p>A demonstration of the 2D level generation concept "Wave Function Collapse."</p>
                 <div class="tags">Pico8, Lesson, Run In Browser</div>
             </div>
-        </div>
+        </a>
     </div>
     <script src="js-files/card-hover.js"></script>
-    <script src="js-files/tags.js"></script>
     <script src="js-files/index-url-fixer.js"></script>
 
     <script src="js-files/title-typein.js"></script>

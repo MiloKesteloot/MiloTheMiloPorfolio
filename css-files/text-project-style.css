@@ -1,11 +1,18 @@
+/* One family with real weights, so bold headings use the bold file instead of faked bold. */
 @font-face {
-    font-family: ubuntuMonoRegular;
+    font-family: "Ubuntu Mono";
     src: url(/assets/fonts/Ubuntu_Mono/UbuntuMono-Regular.ttf);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: ubuntuMonoBold;
+    font-family: "Ubuntu Mono";
     src: url(/assets/fonts/Ubuntu_Mono/UbuntuMono-Bold.ttf);
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
 
 :root {
@@ -15,6 +22,8 @@
 .text-column {
     right: 0;
     width: var(--text-column-width);
+    /* Never wider than the window, even when a page sets a bigger inline width. */
+    max-width: 100%;
     overflow: hidden;
     padding: 50px;
 }
@@ -86,11 +95,11 @@
 }
 
 .text-column h1, .text-column h2, .text-column h3 {
-    font-family: ubuntuMonoRegular, monospace;
+    font-family: "Ubuntu Mono", monospace;
 }
 
 .text-column p, .text-column li {
-    font-family: Helvetica, serif;
+    font-family: Helvetica, Arial, sans-serif;
 
     font-size: 1.2rem;
     line-height: 30px;
@@ -119,6 +128,13 @@
     /*-webkit-user-drag: none;*/
     /*pointer-events: none;*/
     display: block;
+    /* Shrink with the column instead of overflowing it. */
+    max-width: 100%;
+    height: auto;
+}
+
+.video iframe {
+    max-width: 100%;
 }
 
 .image > img {
@@ -137,6 +153,7 @@
     padding: 40px;
     display: flex;
     align-items: center;
+    max-width: 100%;
 
     /*display: grid;*/
     /*grid-template-columns: repeat(var(--column-count), calc(var(--project-width) + var(--outer-card-padding) * 2));*/
@@ -145,6 +162,9 @@
 
 .images-holder img {
     background-color: transparent;
+    /* Let side-by-side images share the row when it gets narrow. */
+    min-width: 0;
+    flex-shrink: 1;
 }
 
 .images-holder img:not(:first-child) {
