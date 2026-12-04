@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Co:Operation</title>
+    <meta name="description" content="Co:Operation is a precisely paradoxical game about using time travel to perform surgery with your past selves.">
+    <script src="/js-files/url-fixer.js"></script>
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0a0a;
+            --fg: #d8d2cc;
+            --dim: #7a726c;
+            --line: #2a2524;
+            --red: #8f1d1d;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* Dark scrollbar */
+        html {
+            color-scheme: dark;
+            scrollbar-color: #3a3332 var(--bg); /* Firefox + modern Chrome */
+        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb {
+            background: #3a3332;
+            border: 2px solid var(--bg);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+        html, body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: "IBM Plex Mono", monospace;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Vignette + faint grain */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+            z-index: 10;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: -50%;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+            animation: grain 1.2s steps(4) infinite;
+            z-index: 11;
+        }
+        @keyframes grain {
+            0%   { transform: translate(0, 0); }
+            25%  { transform: translate(-3%, 2%); }
+            50%  { transform: translate(2%, -3%); }
+            75%  { transform: translate(-2%, -1%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 12vh 24px 10vh;
+        }
+
+        /* Title with faint "past selves" echoes trailing behind it */
+        h1 {
+            position: relative;
+            margin: 0;
+            text-align: center;
+            font-family: "IM Fell English SC", serif;
+            font-weight: 400;
+            font-size: clamp(3rem, 11vw, 6.5rem);
+            letter-spacing: 0.06em;
+            line-height: 1;
+            color: var(--fg);
+        }
+        h1 .echo {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+        h1 .echo-1 { color: var(--red); opacity: 0.35; animation: drift1 7s ease-in-out infinite; }
+        h1 .echo-2 { color: var(--fg);  opacity: 0.08; animation: drift2 9s ease-in-out infinite; }
+        h1 .real   { position: relative; }
+        @keyframes drift1 {
+            0%, 100% { transform: translate(-3px, 1px); }
+            50%      { transform: translate(-7px, -1px); }
+        }
+        @keyframes drift2 {
+            0%, 100% { transform: translate(-10px, 2px); }
+            50%      { transform: translate(-16px, 0); }
+        }
+
+        .rule {
+            width: 64px;
+            height: 1px;
+            margin: 40px auto;
+            background: var(--red);
+        }
+
+        .tagline {
+            max-width: 560px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--fg);
+        }
+
+        .play {
+            display: block;
+            width: fit-content;
+            margin: 48px auto 0;
+            padding: 14px 44px;
+            border: 1px solid var(--red);
+            color: var(--fg);
+            text-decoration: none;
+            font-family: "IM Fell English SC", serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.3em;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+        }
+        .play:hover, .play:focus-visible {
+            background: var(--red);
+            color: #000;
+            box-shadow: 0 0 40px rgba(143, 29, 29, 0.45);
+            outline: none;
+        }
+
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 80px;
+        }
+        .shot {
+            position: relative;
+            aspect-ratio: 2050 / 1147;
+            padding: 0;
+            border: 1px solid var(--line);
+            background: #111;
+            overflow: hidden;
+            cursor: zoom-in;
+            transition: border-color 0.4s;
+        }
+        .shot:hover, .shot:focus-visible {
+            border-color: var(--red);
+            outline: none;
+        }
+        .shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(0.35) contrast(1.05);
+            transition: filter 0.5s;
+        }
+        .shot:hover img, .shot:focus-visible img { filter: none; }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 4, 4, 0.94);
+            animation: fade 0.25s ease-out;
+        }
+        .lightbox[hidden] { display: none; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+        .lb-img {
+            /* Fixed display size so the thumbnail placeholder and full image are the same size */
+            width: min(calc(100vw - 160px), calc((100vh - 120px) * 2050 / 1147));
+            height: auto;
+            aspect-ratio: 2050 / 1147;
+            border: 1px solid var(--line);
+            box-shadow: 0 0 80px rgba(143, 29, 29, 0.18);
+        }
+
+        .lb-btn {
+            position: absolute;
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--dim);
+            font-family: "IM Fell English SC", serif;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .lb-btn:hover, .lb-btn:focus-visible {
+            color: var(--fg);
+            outline: none;
+        }
+        .lb-close {
+            top: 18px;
+            right: 26px;
+            font-size: 2.6rem;
+        }
+        .lb-prev, .lb-next {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 70px;
+            height: 140px;
+            font-size: 4rem;
+        }
+        .lb-prev { left: 8px; }
+        .lb-next { right: 8px; }
+
+        .lb-count {
+            position: absolute;
+            bottom: 22px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: var(--dim);
+        }
+
+        h2 {
+            margin: 80px 0 16px;
+            font-family: "IM Fell English SC", serif;
+            font-weight: 400;
+            font-size: 1.1rem;
+            letter-spacing: 0.3em;
+            color: var(--dim);
+        }
+
+        .instructions p {
+            margin: 0 0 6px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .shots { grid-template-columns: 1fr; }
+            .lb-img { width: min(calc(100vw - 24px), calc((100vh - 160px) * 2050 / 1147)); }
+            .lb-prev, .lb-next { top: auto; bottom: 0; transform: none; height: 70px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::after, h1 .echo { animation: none; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1 aria-label="Co:Operation">
+        <span class="echo echo-2" aria-hidden="true">Co:Operation</span>
+        <span class="echo echo-1" aria-hidden="true">Co:Operation</span>
+        <span class="real">Co:Operation</span>
+    </h1>
+
+    <div class="rule"></div>
+
+    <p class="tagline">
+        Co:Operation is a precisely paradoxical game about using time travel
+        to perform surgery with your past selves.
+    </p>
+
+    <a class="play" href="/co-operation">Play</a>
+
+    <section class="shots" aria-label="Screenshots"></section>
+
+    <section class="instructions">
+        <h2>Procedure</h2>
+        <p>Click and drag to make incisions along the subject.</p>
+        <p>Complete loops to perform a successful surgery.</p>
+        <p>If you touch one of your past selves, the space-time continuum collapses.</p>
+        <p>First, do no harm.</p>
+    </section>
+
+    <section class="instructions">
+        <h2>Subjects</h2>
+        <p>Milo Kesteloot</p>
+        <p>Niko DiStefano</p>
+        <p>Julian Rhoads</p>
+    </section>
+</main>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" aria-label="Previous screenshot">&#8249;</button>
+    <img class="lb-img" alt="">
+    <button class="lb-btn lb-next" aria-label="Next screenshot">&#8250;</button>
+    <div class="lb-count"></div>
+</div>
+
+<script>
+    (function () {
+        const DIR = "/project-assets/co-operation/screenshots/";
+        const COUNT = 6;
+        const shots = [];
+        for (let i = 1; i <= COUNT; i++) {
+            shots.push({
+                thumb: DIR + "screenshot-" + i + "-thumb.webp",
+                full: DIR + "screenshot-" + i + ".png",
+                alt: "Co:Operation screenshot " + i,
+                loaded: false
+            });
+        }
+
+        // Build the thumbnail grid
+        const grid = document.querySelector(".shots");
+        shots.forEach(function (s, i) {
+            const btn = document.createElement("button");
+            btn.className = "shot";
+            btn.setAttribute("aria-label", "Enlarge screenshot " + (i + 1));
+            const img = document.createElement("img");
+            img.src = s.thumb;
+            img.alt = s.alt;
+            btn.appendChild(img);
+            btn.addEventListener("click", function () { open(i); });
+            grid.appendChild(btn);
+        });
+
+        // Preload full-size images in the background once the page has loaded
+        window.addEventListener("load", function () {
+            shots.forEach(function (s) {
+                const pre = new Image();
+                pre.onload = function () { s.loaded = true; };
+                pre.src = s.full;
+            });
+        });
+
+        // Lightbox
+        const lb = document.querySelector(".lightbox");
+        const lbImg = lb.querySelector(".lb-img");
+        const lbCount = lb.querySelector(".lb-count");
+        let current = 0;
+
+        function show(i) {
+            current = (i + COUNT) % COUNT;
+            const s = shots[current];
+            lbImg.alt = s.alt;
+            if (s.loaded) {
+                lbImg.src = s.full;
+            } else {
+                // Show the thumbnail immediately, swap in full size when ready
+                lbImg.src = s.thumb;
+                const full = new Image();
+                full.onload = function () {
+                    s.loaded = true;
+                    if (shots[current] === s) lbImg.src = s.full;
+                };
+                full.src = s.full;
+            }
+            lbCount.textContent = (current + 1) + " / " + COUNT;
+        }
+
+        function open(i) {
+            show(i);
+            lb.hidden = false;
+            lb.querySelector(".lb-close").focus();
+        }
+
+        function close() {
+            lb.hidden = true;
+            grid.children[current].focus();
+        }
+
+        lb.querySelector(".lb-close").addEventListener("click", close);
+        lb.querySelector(".lb-prev").addEventListener("click", function () { show(current - 1); });
+        lb.querySelector(".lb-next").addEventListener("click", function () { show(current + 1); });
+
+        // Clicking anywhere outside the image (and not on a button) closes it
+        lb.addEventListener("click", function (e) {
+            if (e.target === lb) close();
+        });
+
+        // Block page scrolling while open without hiding the scrollbar (avoids layout jump)
+        function blockScroll(e) { e.preventDefault(); }
+        lb.addEventListener("wheel", blockScroll, { passive: false });
+        lb.addEventListener("touchmove", blockScroll, { passive: false });
+
+        document.addEventListener("keydown", function (e) {
+            if (lb.hidden) return;
+            const isSpaceOnButton = e.key === " " && e.target.tagName === "BUTTON";
+            if (!isSpaceOnButton && [" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"].includes(e.key)) {
+                e.preventDefault();
+                return;
+            }
+            if (e.key === "Escape") close();
+            else if (e.key === "ArrowLeft") show(current - 1);
+            else if (e.key === "ArrowRight") show(current + 1);
+        });
+    })();
+</script>
+</body>
+</html>
